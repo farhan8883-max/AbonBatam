@@ -1,0 +1,1377 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abon Ayam RIRA — Lebih Dari Sekadar Lauk</title>
+
+    <!-- Google Fonts: Syne & Montserrat (Editorial Display), Plus Jakarta Sans (Body), Caveat (Handwritten) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Montserrat:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        espresso: '#2B130B',
+                        espressoDeep: '#1C0B06',
+                        cream: '#F9E6D2',
+                        paper: '#FFFDF9',
+                        apricot: '#F3DBC2',
+                        riraOrange: '#D95B16',
+                        riraBright: '#E86A17',
+                        goldenAbon: '#D9822B',
+                        inkDark: '#24110A',
+                        inkMuted: '#5E3A2A',
+                        creamMuted: '#E6CCB5'
+                    },
+                    fontFamily: {
+                        syne: ['Syne', 'sans-serif'],
+                        display: ['Montserrat', 'sans-serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        hand: ['Caveat', 'cursive']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        body {
+            background-color: #2B130B;
+            color: #FFFDF9;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #1C0B06; }
+        ::-webkit-scrollbar-thumb { background: #D95B16; border-radius: 999px; }
+
+        /* Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .delay-100 { transition-delay: 100ms; }
+        .delay-200 { transition-delay: 200ms; }
+        .delay-300 { transition-delay: 300ms; }
+
+        /* Continuous Floating Spices */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(3deg); }
+        }
+        @keyframes floatReverse {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(9px) rotate(-4deg); }
+        }
+        .animate-float-slow { animation: floatSlow 5.5s ease-in-out infinite; }
+        .animate-float-rev { animation: floatReverse 6.4s ease-in-out infinite; }
+
+        /* Rotating Circular Stamp */
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .spin-slow { animation: spinSlow 22s linear infinite; }
+
+        /* Gentle Steam Wisps */
+        @keyframes steamRise {
+            0% { transform: translateY(10px) scaleX(0.95); opacity: 0; }
+            35% { opacity: 0.45; }
+            100% { transform: translateY(-46px) scaleX(1.3); opacity: 0; }
+        }
+        .steam-line { animation: steamRise 3.2s ease-out infinite; }
+        .steam-line:nth-child(2) { animation-delay: 1s; }
+        .steam-line:nth-child(3) { animation-delay: 2s; }
+
+        /* Frameless PNG Drop Shadow for Floating Pouch */
+        .png-drop-shadow {
+            filter: drop-shadow(0 24px 32px rgba(43, 19, 11, 0.34));
+        }
+
+        /* Active Carousel Thumbnail */
+        .variant-thumb {
+            transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .variant-thumb.active {
+            border-color: #E86A17;
+            box-shadow: 0 0 0 2px rgba(232, 106, 23, 0.45), 0 12px 24px -8px rgba(0, 0, 0, 0.6);
+            transform: translateY(-3px) scale(1.03);
+        }
+
+        /* Dish Selector Pill */
+        .dish-pill { transition: all 0.25s ease; }
+        .dish-pill.active {
+            background-color: #2B130B;
+            color: #FFFDF9;
+            border-color: #2B130B;
+        }
+
+        /* Range Slider */
+        input[type="range"].rira-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            background: rgba(249, 230, 210, 0.22);
+            height: 6px;
+            border-radius: 999px;
+            outline: none;
+        }
+        input[type="range"].rira-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: #E86A17;
+            border: 3px solid #FFFDF9;
+            cursor: pointer;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+        }
+    </style>
+</head>
+<body class="selection:bg-riraOrange selection:text-paper">
+
+    <!-- Scroll Progress Bar -->
+    <div id="scroll-progress" class="fixed top-0 left-0 h-[3px] bg-gradient-to-r from-riraOrange via-goldenAbon to-cream z-[70] w-0 transition-all duration-75 pointer-events-none"></div>
+
+    <!-- ===================================================================== -->
+    <!-- 1. TOP NAVIGATION BAR                                                 -->
+    <!-- ===================================================================== -->
+    <header id="top-nav" class="fixed top-0 left-0 w-full z-50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
+            <!-- Brand & WA Link -->
+            <a href="#beranda" class="flex items-center gap-2.5 group">
+                <span class="font-syne font-extrabold text-xl sm:text-2xl tracking-tight text-paper group-hover:text-goldenAbon transition-colors">RIRA</span>
+                <span class="hidden sm:inline-block h-4 w-[1px] bg-cream/30"></span>
+                <span class="hidden md:inline-block text-[11px] leading-tight text-creamMuted/85 max-w-[155px]">
+                    Abon Ayam Asli Rumahan
+                </span>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <div class="flex items-center gap-4 lg:gap-6">
+                <nav id="desktop-nav-links" class="hidden lg:flex items-center gap-5 text-[11px] font-display font-semibold tracking-[0.14em] uppercase text-inkDark transition-colors">
+                    <a href="#beranda" class="hover:text-riraOrange transition-colors">Beranda</a>
+                    <a href="#keunggulan" class="hover:text-riraOrange transition-colors">Keunggulan</a>
+                    <a href="#varian" class="hover:text-riraOrange transition-colors">Varian</a>
+                    <a href="#galeri" class="hover:text-riraOrange transition-colors">Galeri Foto</a>
+                    <a href="#paduan" class="hover:text-riraOrange transition-colors">Cocok Untuk</a>
+                    <a href="#reseller" class="hover:text-riraOrange transition-colors">Reseller</a>
+                </nav>
+
+                <!-- Cart Button -->
+                <button onclick="openCart()" class="relative inline-flex items-center gap-2 px-4 py-2 rounded-full bg-espresso text-paper hover:bg-riraOrange transition-colors text-xs font-display font-bold tracking-wider uppercase shadow-md">
+                    <i data-lucide="shopping-bag" class="w-3.5 h-3.5"></i>
+                    <span class="hidden sm:inline">Keranjang</span>
+                    <span id="nav-cart-badge" class="min-w-[18px] h-[18px] px-1 rounded-full bg-cream text-espresso text-[10px] font-extrabold flex items-center justify-center">0</span>
+                </button>
+
+                <!-- Mobile Hamburger -->
+                <button onclick="toggleMobileMenu()" class="lg:hidden w-10 h-10 rounded-full bg-cream/95 text-espresso flex items-center justify-center shadow-sm" aria-label="Menu">
+                    <i data-lucide="menu" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-espressoDeep/95 backdrop-blur-md border-b border-cream/10 px-6 py-5 space-y-2.5 text-xs font-display font-semibold tracking-[0.15em] uppercase text-paper">
+            <a href="#beranda" onclick="toggleMobileMenu()" class="block py-1.5 hover:text-goldenAbon">Beranda</a>
+            <a href="#keunggulan" onclick="toggleMobileMenu()" class="block py-1.5 hover:text-goldenAbon">Keunggulan</a>
+            <a href="#varian" onclick="toggleMobileMenu()" class="block py-1.5 hover:text-goldenAbon">Varian &amp; Paket</a>
+            <a href="#galeri" onclick="toggleMobileMenu()" class="block py-1.5 hover:text-goldenAbon">Galeri Foto</a>
+            <a href="#paduan" onclick="toggleMobileMenu()" class="block py-1.5 hover:text-goldenAbon">Cocok Untuk</a>
+            <a href="#reseller" onclick="toggleMobileMenu()" class="block py-1.5 hover:text-goldenAbon">Reseller</a>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- 2. SEKSI 1 — HERO DIAGONAL SPLIT                                      -->
+    <!-- ===================================================================== -->
+    <section id="beranda" class="relative bg-espresso pt-28 pb-24 lg:pt-32 lg:pb-32 overflow-hidden">
+        <!-- Diagonal Organic Cream Panel (Desktop) -->
+        <div class="hidden lg:block absolute inset-y-0 right-0 w-[52%] pointer-events-none z-0">
+            <svg viewBox="0 0 600 800" preserveAspectRatio="none" class="w-full h-full">
+                <path d="M95,0 L600,0 L600,800 L0,800 C40,620 140,420 130,220 C125,115 110,45 95,0 Z" fill="#F9E6D2"/>
+            </svg>
+        </div>
+        <!-- Mobile Soft Cream Arch -->
+        <div class="lg:hidden absolute bottom-0 left-0 right-0 h-[44%] bg-cream rounded-t-[3rem] pointer-events-none z-0"></div>
+
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-6 items-center">
+                <!-- LEFT EDITORIAL CONTENT -->
+                <div class="lg:col-span-6 reveal visible">
+                    <p class="font-display text-[11px] sm:text-xs font-semibold tracking-[0.24em] uppercase text-creamMuted mb-3">
+                        100% DAGING AYAM ASLI • HALAL
+                    </p>
+
+                    <div class="relative inline-block mb-3">
+                        <h1 class="font-syne font-extrabold text-[3.2rem] sm:text-[4.6rem] lg:text-[5.2rem] leading-[0.9] tracking-[-0.03em] text-paper select-none">
+                            ABON AYAM<br>
+                            <span class="text-cream">RIRA</span>
+                        </h1>
+                        <span class="absolute -top-1 -right-6 w-5 h-5 rounded-full bg-riraBright inline-block"></span>
+                    </div>
+
+                    <h2 class="font-display font-light text-xl sm:text-2xl lg:text-[1.75rem] leading-[1.2] tracking-[0.06em] uppercase text-cream mb-4">
+                        LEBIH DARI SEKADAR LAUK
+                    </h2>
+
+                    <p class="text-creamMuted/90 text-sm sm:text-base leading-relaxed max-w-md mb-4">
+                        Gurih, Halus, Enak, Sehat, Full Protein. Diolah dari daging ayam asli pilihan dengan bumbu rempah rumahan yang bikin setiap suapan jadi istimewa.
+                    </p>
+
+                    <div class="font-hand text-goldenAbon text-2xl sm:text-3xl -rotate-2 mb-7">
+                        tanpa pengawet &amp; tanpa penguat rasa ♡
+                    </div>
+
+                    <!-- CTA Row -->
+                    <div class="flex flex-wrap items-center gap-3.5">
+                        <a href="#varian" class="group inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-cream text-espresso hover:bg-riraBright hover:text-paper font-display font-bold text-xs tracking-[0.12em] uppercase transition-all shadow-lg">
+                            <span>LIHAT VARIAN</span>
+                            <span class="inline-block transition-transform duration-300 group-hover:translate-x-1">→</span>
+                        </a>
+
+                        <a href="#paduan" class="inline-flex items-center gap-2 px-5 py-3.5 rounded-full border border-cream/50 text-cream hover:bg-cream/15 font-display font-bold text-xs tracking-[0.1em] uppercase transition-all">
+                            <i data-lucide="utensils" class="w-4 h-4"></i>
+                            <span>COBA TABUR ABON</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- RIGHT VISUAL STAGE (SLOT FOTO 1: STANDING POUCH + PARALLAX + STAMP) -->
+                <div class="lg:col-span-6 relative flex items-center justify-center min-h-[420px] sm:min-h-[500px] reveal visible delay-100">
+                    <!-- Soft Decorative Circle -->
+                    <div class="absolute w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-apricot/85 pointer-events-none"></div>
+
+                    <!-- Floating Ingredient 1: Kaffir Lime Leaf -->
+                    <div class="absolute top-3 right-6 sm:right-12 w-14 sm:w-18 animate-float-slow pointer-events-none z-20">
+                        <svg viewBox="0 0 80 80" class="w-full h-auto drop-shadow-md">
+                            <path d="M16 60 C12 36 28 16 62 12 C60 44 42 64 16 60 Z" fill="#4F772D"/>
+                            <path d="M16 60 C32 42 46 28 62 12" stroke="#90A955" stroke-width="2" fill="none"/>
+                        </svg>
+                    </div>
+
+                    <!-- Floating Ingredient 2: Red Chili Ring -->
+                    <div class="absolute top-1/3 left-2 sm:left-8 w-11 sm:w-13 animate-float-rev pointer-events-none z-20">
+                        <svg viewBox="0 0 60 60" class="w-full h-auto drop-shadow-md">
+                            <ellipse cx="30" cy="30" rx="22" ry="16" transform="rotate(-22 30 30)" fill="#C8281C"/>
+                            <ellipse cx="30" cy="30" rx="14" ry="9" transform="rotate(-22 30 30)" fill="#F9E6D2"/>
+                            <circle cx="26" cy="28" r="2.2" fill="#E6A12E"/>
+                            <circle cx="34" cy="31" r="2.2" fill="#E6A12E"/>
+                        </svg>
+                    </div>
+
+                    <!-- Floating Ingredient 3: Shallot Half -->
+                    <div class="absolute bottom-6 right-8 sm:right-14 w-14 sm:w-16 animate-float-slow pointer-events-none z-30">
+                        <svg viewBox="0 0 80 80" class="w-full h-auto drop-shadow-lg">
+                            <path d="M40 10 C56 24 66 40 60 58 C54 70 26 70 20 58 C14 40 24 24 40 10 Z" fill="#8C3B4A"/>
+                            <path d="M40 16 C52 27 59 41 54 55 C49 64 31 64 26 55 C21 41 28 27 40 16 Z" fill="#F2D7D9"/>
+                            <path d="M40 26 C46 34 49 43 46 51 C44 55 36 55 34 51 C31 43 34 34 40 26 Z" fill="#FFFDF9"/>
+                        </svg>
+                    </div>
+
+                    <!-- SLOT FOTO 1: HERO STANDING POUCH (FRAMELESS PNG + DROP SHADOW) -->
+                    <div id="hero-pouch-parallax" class="relative z-20 w-[260px] sm:w-[320px] transition-transform duration-150 ease-out" style="transform: rotate(5deg);">
+                        <div class="relative animate-float-slow flex items-center justify-center">
+                            <!-- Foto PNG langsung dari folder lokal (abon3.png) -->
+                            <img data-slot="pouch" src="abon3.png" alt="Abon Ayam RIRA Standing Pouch 100g" class="block w-full h-[340px] sm:h-[390px] object-contain png-drop-shadow transition-all duration-300" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='flex';">
+
+                            <!-- Fallback SVG (hanya muncul jika abon3.png gagal dimuat) -->
+                            <div data-fallback="pouch" style="display:none" class="w-full relative flex-col items-center">
+                                <svg viewBox="0 0 260 340" class="w-full h-auto png-drop-shadow">
+                                    <defs>
+                                        <linearGradient id="foilHero" x1="0" y1="0" x2="1" y2="1">
+                                            <stop offset="0%" stop-color="#F2F0EC"/><stop offset="50%" stop-color="#D4D0C8"/><stop offset="100%" stop-color="#BEB9B0"/>
+                                        </linearGradient>
+                                        <linearGradient id="abonRich" x1="0" y1="0" x2="0" y2="1">
+                                            <stop offset="0%" stop-color="#C96A1B"/><stop offset="100%" stop-color="#7B3208"/>
+                                        </linearGradient>
+                                    </defs>
+                                    <rect x="20" y="10" width="220" height="320" rx="18" fill="url(#foilHero)" stroke="#B5AFA6" stroke-width="2"/>
+                                    <line x1="28" y1="52" x2="232" y2="52" stroke="#9C958B" stroke-width="2.5"/>
+                                    <path d="M38 68 H222 V268 C222 302 186 316 130 316 C74 316 38 302 38 268 Z" fill="url(#abonRich)"/>
+                                    <rect x="52" y="110" width="156" height="146" rx="8" fill="#E86A17" stroke="#FFFDF9" stroke-width="2"/>
+                                    <text x="130" y="135" text-anchor="middle" fill="#FFFDF9" font-family="Caveat, cursive" font-size="22" font-weight="700">abon ayam</text>
+                                    <text x="130" y="162" text-anchor="middle" fill="#FFFFFF" font-family="Montserrat, sans-serif" font-size="28" font-weight="900">RIRA</text>
+                                    <text x="130" y="176" text-anchor="middle" fill="#FFF3E0" font-size="6.8" font-weight="600">ayam pilihan, manis, gurih, full protein</text>
+                                    <ellipse cx="130" cy="214" rx="34" ry="12" fill="#FFFDF9"/>
+                                    <ellipse cx="130" cy="211" rx="28" ry="8" fill="#B3470B"/>
+                                    <rect x="52" y="236" width="156" height="20" rx="3" fill="#FFFDF9"/>
+                                    <text x="130" y="249" text-anchor="middle" fill="#D95B16" font-size="8" font-weight="800">100g • RP 25.000 • حلال</text>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Rotating Circular Editorial Stamp Badge -->
+                    <div class="absolute right-0 sm:right-2 top-1/2 -translate-y-1/2 z-30 w-24 h-24 sm:w-28 sm:h-28 pointer-events-none">
+                        <svg viewBox="0 0 120 120" class="w-full h-full spin-slow">
+                            <defs>
+                                <path id="stampCircle" d="M 60, 60 m -44, 0 a 44,44 0 1,1 88,0 a 44,44 0 1,1 -88,0"/>
+                            </defs>
+                            <text fill="#24110A" font-family="Montserrat, sans-serif" font-size="8.6" font-weight="700" letter-spacing="1.7">
+                                <textPath href="#stampCircle">100% DAGING AYAM ASLI • TANPA PENGAWET •</textPath>
+                            </text>
+                        </svg>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="w-9 h-9 rounded-full bg-espresso/10 border border-espresso/20 flex items-center justify-center text-espresso">
+                                <i data-lucide="leaf" class="w-4 h-4"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Wave Divider to Section 2 -->
+        <div class="absolute bottom-0 left-0 w-full leading-none pointer-events-none z-20">
+            <svg viewBox="0 0 1440 90" preserveAspectRatio="none" class="w-full h-12 sm:h-20 block">
+                <path d="M0,42 C320,105 640,-10 1020,48 C1220,78 1350,65 1440,42 L1440,90 L0,90 Z" fill="#FFFDF9"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 3. SEKSI 2 — KENAPA MEMILIH RIRA? (WARM PAPER / CREAM)                -->
+    <!-- ===================================================================== -->
+    <section id="keunggulan" class="relative bg-paper text-inkDark pt-14 pb-28 sm:pt-20 sm:pb-36">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 reveal">
+                <div>
+                    <p class="font-display text-xs sm:text-sm font-medium tracking-[0.22em] uppercase text-inkMuted mb-1">
+                        KENAPA MEMILIH
+                    </p>
+                    <h2 class="font-syne font-extrabold text-4xl sm:text-6xl lg:text-7xl tracking-[-0.03em] leading-none text-inkDark">
+                        RIRA?
+                    </h2>
+                </div>
+                <div class="max-w-xs md:text-right">
+                    <p class="font-display text-[11px] sm:text-xs font-semibold tracking-[0.14em] uppercase text-inkMuted leading-relaxed">
+                        LAUK PRAKTIS RUMAHAN YANG BIKIN MAKAN LEBIH LAHAP
+                    </p>
+                    <div class="h-[1px] w-full bg-espresso/20 mt-2.5"></div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                <!-- Left 2x2 Feature Grid -->
+                <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-10">
+                    <!-- 1 -->
+                    <div class="flex items-start gap-4 reveal">
+                        <div class="w-20 h-20 rounded-full bg-cream border border-espresso/10 shrink-0 overflow-hidden flex items-center justify-center shadow-sm">
+                            <svg viewBox="0 0 90 90" class="w-full h-full">
+                                <rect width="90" height="90" fill="#F9E6D2"/>
+                                <circle cx="45" cy="48" r="28" fill="#B35912"/>
+                                <g stroke="#E89E4A" stroke-width="2.4" stroke-linecap="round">
+                                    <path d="M24 44 Q38 34 52 44"/><path d="M36 54 Q52 44 66 56"/><path d="M28 58 Q44 50 58 62"/>
+                                </g>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-display font-extrabold text-sm tracking-[0.06em] uppercase text-inkDark mb-1.5">Daging Ayam Asli Pilihan</h3>
+                            <p class="text-xs sm:text-sm text-inkMuted leading-relaxed">100% daging ayam segar pilihan tanpa campuran tepung, menghasilkan serat halus &amp; kaya rasa.</p>
+                        </div>
+                    </div>
+
+                    <!-- 2 -->
+                    <div class="flex items-start gap-4 reveal delay-100">
+                        <div class="w-20 h-20 rounded-full bg-cream border border-espresso/10 shrink-0 overflow-hidden flex items-center justify-center shadow-sm">
+                            <svg viewBox="0 0 90 90" class="w-full h-full">
+                                <rect width="90" height="90" fill="#EDF2E6"/>
+                                <path d="M20 62 C18 38 34 22 66 18 C64 46 46 66 20 62 Z" fill="#4F772D"/>
+                                <circle cx="56" cy="58" r="13" fill="#8C3B4A"/>
+                                <circle cx="56" cy="58" r="8" fill="#F2D7D9"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-display font-extrabold text-sm tracking-[0.06em] uppercase text-inkDark mb-1.5">Tanpa Pengawet &amp; MSG</h3>
+                            <p class="text-xs sm:text-sm text-inkMuted leading-relaxed">Diolah higienis dengan rempah alami tanpa penguat rasa, aman untuk anak-anak hingga lansia.</p>
+                        </div>
+                    </div>
+
+                    <!-- 3 -->
+                    <div class="flex items-start gap-4 reveal delay-200">
+                        <div class="w-20 h-20 rounded-full bg-cream border border-espresso/10 shrink-0 overflow-hidden flex items-center justify-center shadow-sm">
+                            <svg viewBox="0 0 90 90" class="w-full h-full">
+                                <rect width="90" height="90" fill="#F9E6D2"/>
+                                <path d="M18 48 C18 70 30 76 45 76 C60 76 72 70 72 48 Z" fill="#FFFDF9" stroke="#D1BFA9" stroke-width="2"/>
+                                <ellipse cx="45" cy="48" rx="27" ry="11" fill="#D95B16"/>
+                                <path d="M22 48 Q45 24 68 48" fill="#E88D2A"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-display font-extrabold text-sm tracking-[0.06em] uppercase text-inkDark mb-1.5">Tekstur Halus &amp; Gurih Manis</h3>
+                            <p class="text-xs sm:text-sm text-inkMuted leading-relaxed">Kering sempurna, tidak berminyak, dengan perpaduan gurih manis pas yang langsung bikin ketagihan.</p>
+                        </div>
+                    </div>
+
+                    <!-- 4 -->
+                    <div class="flex items-start gap-4 reveal delay-300">
+                        <div class="w-20 h-20 rounded-full bg-cream border border-espresso/10 shrink-0 overflow-hidden flex items-center justify-center shadow-sm">
+                            <svg viewBox="0 0 90 90" class="w-full h-full">
+                                <rect width="90" height="90" fill="#F3DBC2"/>
+                                <circle cx="45" cy="48" r="24" fill="#FFFFFF" stroke="#E0D2C0" stroke-width="2"/>
+                                <text x="45" y="54" text-anchor="middle" fill="#D95B16" font-size="18" font-weight="900">حلال</text>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-display font-extrabold text-sm tracking-[0.06em] uppercase text-inkDark mb-1.5">Full Protein &amp; Halal</h3>
+                            <p class="text-xs sm:text-sm text-inkMuted leading-relaxed">Lauk bergizi tinggi yang praktis untuk sarapan, bekal sekolah, traveling, dan stok anak kos.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Editorial Photo Card (SLOT FOTO 2: POSTER PROMO / FOTO OWNER) -->
+                <div class="lg:col-span-5 relative reveal delay-200">
+                    <div class="relative rounded-[2rem] overflow-hidden bg-espresso p-4 sm:p-5 shadow-2xl transform lg:-rotate-1 hover:rotate-0 transition-transform duration-500">
+                        <!-- Decorative Sparkles -->
+                        <svg class="absolute top-6 left-6 w-6 h-6 text-cream/90 z-20 pointer-events-none" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z"/>
+                        </svg>
+
+                        <!-- Foto Poster & Owner langsung dari folder lokal (abon1.jpeg) -->
+                        <img data-slot="poster" src="abon1.jpeg" alt="Poster Promo & Owner Abon Ayam RIRA" class="block w-full h-[400px] sm:h-[440px] object-cover rounded-[1.5rem]" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='flex';">
+
+                        <!-- Fallback Card (hanya muncul jika abon1.jpeg gagal dimuat) -->
+                        <div data-fallback="poster" style="display:none" class="w-full h-[380px] sm:h-[420px] rounded-[1.5rem] bg-gradient-to-br from-riraBright via-riraOrange to-espressoDeep p-6 flex-col items-center justify-center text-center text-paper relative overflow-hidden">
+                            <span class="font-hand text-2xl text-cream">abon ayam</span>
+                            <h3 class="font-syne font-extrabold text-5xl tracking-tight text-paper mb-2">RIRA</h3>
+                            <p class="text-xs font-semibold text-cream/90 mb-5">gurih, halus, enak, sehat, full protein</p>
+                            <div class="w-28 h-28 rounded-full bg-paper/15 border border-paper/30 flex items-center justify-center mb-4">
+                                <i data-lucide="award" class="w-10 h-10 text-cream"></i>
+                            </div>
+                            <span class="px-4 py-1.5 rounded-full bg-paper/20 text-cream text-[11px] font-display font-semibold tracking-wider uppercase">
+                                Dapur Rumahan Higienis
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Editorial Label -->
+                    <div class="mt-4 text-right">
+                        <span class="font-display text-[11px] font-semibold tracking-[0.18em] uppercase text-inkMuted">
+                            { RASA YANG BIKIN NAGIH }
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Wave Divider to Section 3 -->
+        <div class="absolute bottom-0 left-0 w-full leading-none pointer-events-none">
+            <svg viewBox="0 0 1440 90" preserveAspectRatio="none" class="w-full h-12 sm:h-20 block">
+                <path d="M0,48 C360,-10 740,102 1140,38 C1280,16 1380,32 1440,48 L1440,90 L0,90 Z" fill="#1C0B06"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 4. SEKSI 3 — VARIAN & PAKET FAVORIT (DARK DRAMATIC #1C0B06)           -->
+    <!-- ===================================================================== -->
+    <section id="varian" class="relative bg-espressoDeep text-paper pt-16 pb-28 sm:pt-24 sm:pb-36 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Left Column: Headline + Carousel -->
+                <div class="lg:col-span-6 reveal">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="font-display text-xs font-medium tracking-[0.22em] uppercase text-creamMuted">
+                            PILIHAN KEMASAN &amp; PAKET
+                        </span>
+                        <span class="h-[1px] w-14 bg-creamMuted/40"></span>
+                    </div>
+
+                    <h2 class="font-display leading-[0.98] tracking-[-0.02em] uppercase mb-7">
+                        <span class="block font-syne font-extrabold text-4xl sm:text-6xl text-paper">VARIAN &amp; PAKET</span>
+                        <span class="block font-light text-3xl sm:text-5xl text-cream/90 mt-1">UNTUK SELERAMU</span>
+                    </h2>
+
+                    <!-- Active Variant Info -->
+                    <div class="mb-7 max-w-md">
+                        <div class="flex items-baseline gap-3 mb-1.5">
+                            <h3 id="var-title" class="font-display font-bold text-lg sm:text-xl text-goldenAbon">Standing Pouch 100g</h3>
+                            <span id="var-price" class="font-display font-extrabold text-lg text-paper">Rp 25.000</span>
+                        </div>
+                        <p id="var-desc" class="text-xs sm:text-sm text-creamMuted/85 leading-relaxed">
+                            Kemasan ziplock kedap udara yang praktis dibawa bepergian, bekal sekolah, atau stok anak kos.
+                        </p>
+                    </div>
+
+                    <!-- Interactive Carousel -->
+                    <div class="flex items-center gap-2.5 sm:gap-3 mb-8">
+                        <button onclick="prevVariant()" class="w-9 h-9 rounded-full border border-cream/35 hover:border-riraBright hover:bg-riraBright text-paper flex items-center justify-center shrink-0 transition-colors" aria-label="Sebelumnya">
+                            <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                        </button>
+
+                        <div class="grid grid-cols-4 gap-2 sm:gap-3 flex-1" id="variant-thumbs">
+                            <!-- Rendered by JS -->
+                        </div>
+
+                        <button onclick="nextVariant()" class="w-9 h-9 rounded-full border border-cream/35 hover:border-riraBright hover:bg-riraBright text-paper flex items-center justify-center shrink-0 transition-colors" aria-label="Selanjutnya">
+                            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-4">
+                        <button onclick="addActiveVariantToCart(this)" class="group inline-flex items-center gap-3 px-8 py-4 rounded-full border border-cream/75 text-paper hover:bg-cream hover:text-espressoDeep font-display font-bold text-xs sm:text-sm tracking-[0.14em] uppercase transition-all">
+                            <span>+ TAMBAH KE KERANJANG</span>
+                            <span class="inline-block transition-transform duration-300 group-hover:translate-x-1">→</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right Column: Large Product Preview Stage -->
+                <div class="lg:col-span-6 relative flex items-center justify-center min-h-[410px] sm:min-h-[460px] reveal delay-100">
+                    <div class="absolute w-72 h-72 rounded-full bg-riraOrange/20 blur-[70px] pointer-events-none"></div>
+                    <div class="absolute bottom-6 w-[82%] max-w-[360px] h-14 rounded-[50%] bg-gradient-to-b from-[#3A2218] to-[#140804] border-t border-cream/10 shadow-2xl pointer-events-none"></div>
+
+                    <!-- Large Active Preview Box -->
+                    <div id="var-stage-box" class="relative z-10 w-64 sm:w-72 mb-8 transition-all duration-300">
+                        <!-- Rendered dynamically by JS using real uploaded photos or fallback -->
+                    </div>
+
+                    <!-- Tilted Paper Sticker Badge -->
+                    <div class="absolute left-1 sm:left-6 top-1/2 -translate-y-1/2 z-20 w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-cream text-inkDark p-3 flex flex-col items-center justify-center text-center shadow-2xl -rotate-12 border-2 border-dashed border-espresso/15">
+                        <span id="var-sticker-top" class="font-display font-bold text-[9px] sm:text-[10px] tracking-[0.06em] uppercase leading-tight">
+                            GURIH • HALUS • ENAK • SEHAT
+                        </span>
+                        <span id="var-sticker-price" class="font-display font-black text-sm sm:text-base text-riraOrange mt-1">
+                            Rp 25.000
+                        </span>
+                        <span class="text-riraOrange text-xs mt-0.5">♡</span>
+                    </div>
+
+                    <!-- Editorial Note -->
+                    <div class="hidden sm:block absolute right-0 top-12 max-w-[140px] text-right pointer-events-none">
+                        <p class="font-display text-[10px] font-medium tracking-[0.14em] uppercase text-creamMuted/80 leading-relaxed">
+                            COCOK UNTUK STOK LAUK KELUARGA &amp; BEKAL ANAK
+                        </p>
+                        <div class="h-[1px] w-10 bg-creamMuted/40 ml-auto mt-2"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Wave Divider to Section 4 (Galeri Foto) -->
+        <div class="absolute bottom-0 left-0 w-full leading-none pointer-events-none">
+            <svg viewBox="0 0 1440 90" preserveAspectRatio="none" class="w-full h-12 sm:h-20 block">
+                <path d="M0,42 C320,102 680,-12 1060,46 C1250,74 1360,60 1440,42 L1440,90 L0,90 Z" fill="#F9E6D2"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 5. SEKSI 4 — GALERI FOTO ASLI RIRA (BENTO GRID + LIGHTBOX)            -->
+    <!-- ===================================================================== -->
+    <section id="galeri" class="relative bg-cream text-inkDark pt-14 pb-24 sm:pt-20 sm:pb-28">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 reveal">
+                <div>
+                    <p class="font-display text-xs font-semibold tracking-[0.22em] uppercase text-riraOrange mb-1.5">
+                        DOKUMENTASI PRODUK ASLI
+                    </p>
+                    <h2 class="font-syne font-extrabold text-3xl sm:text-5xl tracking-[-0.02em] uppercase text-inkDark">
+                        GALERI FOTO RIRA
+                    </h2>
+                </div>
+                <p class="text-xs sm:text-sm text-inkMuted max-w-xs md:text-right">
+                    Klik foto produk di bawah untuk melihat tampilan detail secara penuh.
+                </p>
+            </div>
+
+            <!-- Bento Grid 4 Photos -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 reveal">
+                <!-- Gallery Card 1: Pouch (abon3.png) -->
+                <div class="group relative rounded-3xl overflow-hidden bg-paper border border-espresso/10 shadow-sm flex flex-col">
+                    <div onclick="openLightbox('pouch', 'Standing Pouch Ziplock 100g')" class="relative h-64 bg-espresso/5 overflow-hidden cursor-pointer flex items-center justify-center p-3">
+                        <img data-slot="pouch" src="abon3.png" alt="Standing Pouch 100g" class="block w-full h-full object-contain group-hover:scale-105 transition-transform duration-500 png-drop-shadow" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='flex';">
+                        <div data-fallback="pouch" style="display:none" class="flex-col items-center justify-center text-center p-6">
+                            <i data-lucide="package" class="w-10 h-10 text-riraOrange mx-auto mb-2"></i>
+                            <p class="text-xs font-semibold text-inkMuted">Standing Pouch 100g</p>
+                        </div>
+                    </div>
+                    <div class="p-4 flex items-center justify-between">
+                        <div>
+                            <h4 class="font-display font-bold text-sm text-inkDark">Standing Pouch 100g</h4>
+                            <p class="text-[11px] text-inkMuted">Praktis &amp; kedap udara</p>
+                        </div>
+                        <span class="text-xs font-bold text-riraOrange">25K</span>
+                    </div>
+                </div>
+
+                <!-- Gallery Card 2: Poster / Owner (abon1.jpeg) -->
+                <div class="group relative rounded-3xl overflow-hidden bg-paper border border-espresso/10 shadow-sm flex flex-col">
+                    <div onclick="openLightbox('poster', 'Poster Promo & Owner Abon Ayam RIRA')" class="relative h-64 bg-espresso/5 overflow-hidden cursor-pointer flex items-center justify-center">
+                        <img data-slot="poster" src="abon1.jpeg" alt="Poster Promo RIRA" class="block w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='flex';">
+                        <div data-fallback="poster" style="display:none" class="flex-col items-center justify-center text-center p-6">
+                            <i data-lucide="sparkles" class="w-10 h-10 text-riraOrange mx-auto mb-2"></i>
+                            <p class="text-xs font-semibold text-inkMuted">Dapur Rumahan RIRA</p>
+                        </div>
+                    </div>
+                    <div class="p-4 flex items-center justify-between">
+                        <div>
+                            <h4 class="font-display font-bold text-sm text-inkDark">Dapur Rumahan RIRA</h4>
+                            <p class="text-[11px] text-inkMuted">Fresh &amp; higienis</p>
+                        </div>
+                        <span class="text-xs font-bold text-riraOrange">Asli</span>
+                    </div>
+                </div>
+
+                <!-- Gallery Card 3: Box Thinwall (abon2.jpeg) -->
+                <div class="group relative rounded-3xl overflow-hidden bg-paper border border-espresso/10 shadow-sm flex flex-col">
+                    <div onclick="openLightbox('box', 'Kemasan Box Thinwall 100g')" class="relative h-64 bg-espresso/5 overflow-hidden cursor-pointer flex items-center justify-center">
+                        <img data-slot="box" src="abon2.jpeg" alt="Box Thinwall 100g" class="block w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='flex';">
+                        <div data-fallback="box" style="display:none" class="flex-col items-center justify-center text-center p-6">
+                            <i data-lucide="box" class="w-10 h-10 text-riraOrange mx-auto mb-2"></i>
+                            <p class="text-xs font-semibold text-inkMuted">Box Thinwall 100g</p>
+                        </div>
+                    </div>
+                    <div class="p-4 flex items-center justify-between">
+                        <div>
+                            <h4 class="font-display font-bold text-sm text-inkDark">Box Thinwall 100g</h4>
+                            <p class="text-[11px] text-inkMuted">Rapi di meja makan</p>
+                        </div>
+                        <span class="text-xs font-bold text-riraOrange">25K</span>
+                    </div>
+                </div>
+
+                <!-- Gallery Card 4: Tekstur / Sajian (abon2.jpeg) -->
+                <div class="group relative rounded-3xl overflow-hidden bg-paper border border-espresso/10 shadow-sm flex flex-col">
+                    <div onclick="openLightbox('sajian', 'Tekstur Serat Halus Abon Ayam RIRA')" class="relative h-64 bg-espresso/5 overflow-hidden cursor-pointer flex items-center justify-center">
+                        <img data-slot="sajian" src="abon2.jpeg" alt="Sajian Abon Ayam RIRA" class="block w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='flex';">
+                        <div data-fallback="sajian" style="display:none" class="flex-col items-center justify-center text-center p-6">
+                            <i data-lucide="utensils" class="w-10 h-10 text-riraOrange mx-auto mb-2"></i>
+                            <p class="text-xs font-semibold text-inkMuted">Sajian Abon RIRA</p>
+                        </div>
+                    </div>
+                    <div class="p-4 flex items-center justify-between">
+                        <div>
+                            <h4 class="font-display font-bold text-sm text-inkDark">Serat Halus &amp; Gurih</h4>
+                            <p class="text-[11px] text-inkMuted">Klik foto untuk perbesar</p>
+                        </div>
+                        <span class="text-xs font-bold text-riraOrange">Halal</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 6. SEKSI 5 — COCOK DIPAKAI APA SAJA? (SIMULATOR TABUR ABON)           -->
+    <!-- ===================================================================== -->
+    <section id="paduan" class="relative bg-paper text-inkDark pt-16 pb-28 sm:pt-20 sm:pb-36 border-t border-espresso/10">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-10 reveal">
+                <p class="font-display text-xs font-semibold tracking-[0.22em] uppercase text-riraOrange mb-2">
+                    SIMULATOR TABUR INTERAKTIF
+                </p>
+                <h2 class="font-syne font-extrabold text-3xl sm:text-5xl tracking-[-0.02em] uppercase text-inkDark mb-3">
+                    COCOK DIPAKAI APA SAJA?
+                </h2>
+                <p class="text-sm sm:text-base text-inkMuted leading-relaxed">
+                    Pilih hidangan favoritmu, lalu <strong>klik, tahan, atau geser</strong> di atas piring untuk menaburkan serat Abon Ayam RIRA.
+                </p>
+            </div>
+
+            <!-- 5 Dish Pills -->
+            <div class="flex flex-wrap justify-center gap-2.5 mb-8 reveal" id="dish-pills">
+                <button onclick="selectDish('nasi')" data-dish="nasi" class="dish-pill active px-5 py-2.5 rounded-full border border-espresso/20 bg-cream text-inkDark text-xs sm:text-sm font-semibold">Nasi Hangat Pulen</button>
+                <button onclick="selectDish('bubur')" data-dish="bubur" class="dish-pill px-5 py-2.5 rounded-full border border-espresso/20 bg-cream text-inkDark text-xs sm:text-sm font-semibold">Bubur Ayam</button>
+                <button onclick="selectDish('mie')" data-dish="mie" class="dish-pill px-5 py-2.5 rounded-full border border-espresso/20 bg-cream text-inkDark text-xs sm:text-sm font-semibold">Mie Goreng</button>
+                <button onclick="selectDish('roti')" data-dish="roti" class="dish-pill px-5 py-2.5 rounded-full border border-espresso/20 bg-cream text-inkDark text-xs sm:text-sm font-semibold">Roti Bakar Keju</button>
+                <button onclick="selectDish('onigiri')" data-dish="onigiri" class="dish-pill px-5 py-2.5 rounded-full border border-espresso/20 bg-cream text-inkDark text-xs sm:text-sm font-semibold">Onigiri Bekal</button>
+            </div>
+
+            <!-- Ceramic Plate Canvas Stage -->
+            <div class="bg-cream/65 border border-espresso/12 rounded-[2.2rem] p-5 sm:p-8 shadow-sm reveal">
+                <div id="plate-stage" class="relative w-full h-[330px] sm:h-[390px] rounded-[1.7rem] bg-paper border border-espresso/10 flex items-center justify-center overflow-hidden select-none cursor-crosshair touch-none">
+                    <div class="absolute inset-0 opacity-20 pointer-events-none" style="background-image: radial-gradient(#5E3A2A 0.7px, transparent 0.7px); background-size: 22px 22px;"></div>
+
+                    <!-- Enjoyment Level Pill -->
+                    <div class="absolute top-4 left-4 z-30 px-3.5 py-1.5 rounded-full bg-cream/95 border border-espresso/10 text-xs font-semibold text-inkDark flex items-center gap-2 shadow-sm">
+                        <span class="w-2 h-2 rounded-full bg-riraOrange"></span>
+                        <span>Level Nikmat: <strong id="sprinkle-status" class="text-riraOrange">Siap ditabur</strong></span>
+                    </div>
+
+                    <!-- Sound Toggle -->
+                    <button onclick="toggleSound()" class="absolute top-4 right-4 z-30 px-3 py-1.5 rounded-full bg-cream/95 border border-espresso/10 text-[11px] font-semibold text-inkMuted hover:text-inkDark flex items-center gap-1.5 shadow-sm">
+                        <i id="sound-icon" data-lucide="volume-x" class="w-3.5 h-3.5"></i>
+                        <span id="sound-label">Suara: Mati</span>
+                    </button>
+
+                    <!-- Steam Wisps -->
+                    <div id="plate-steam" class="absolute top-12 left-1/2 -translate-x-1/2 flex gap-6 pointer-events-none z-10 transition-opacity duration-300">
+                        <svg class="w-6 h-14 steam-line" viewBox="0 0 24 56" fill="none"><path d="M12 52 C4 38 20 22 10 4" stroke="#5E3A2A" stroke-width="1.8" stroke-linecap="round" opacity="0.4"/></svg>
+                        <svg class="w-6 h-14 steam-line" viewBox="0 0 24 56" fill="none"><path d="M12 52 C20 38 4 22 14 4" stroke="#5E3A2A" stroke-width="1.8" stroke-linecap="round" opacity="0.4"/></svg>
+                        <svg class="w-6 h-14 steam-line" viewBox="0 0 24 56" fill="none"><path d="M12 52 C6 38 18 22 12 4" stroke="#5E3A2A" stroke-width="1.5" stroke-linecap="round" opacity="0.32"/></svg>
+                    </div>
+
+                    <div id="dish-artwork" class="w-64 h-64 sm:w-80 sm:h-80 mt-6 pointer-events-none z-10"></div>
+                    <canvas id="abon-canvas" class="absolute inset-0 w-full h-full z-20 pointer-events-none"></canvas>
+                </div>
+
+                <!-- Controls & Flavor Note -->
+                <div class="mt-6 flex flex-col lg:flex-row items-center justify-between gap-5">
+                    <div class="flex items-center gap-3 w-full lg:w-auto">
+                        <button onclick="autoSprinkle()" class="flex-1 lg:flex-none px-6 py-3.5 rounded-full bg-riraOrange hover:bg-riraBright text-paper font-display font-bold text-xs tracking-[0.1em] uppercase transition-colors shadow-sm">
+                            Tabur Otomatis ✨
+                        </button>
+                        <button onclick="clearAbonPlate()" class="px-5 py-3.5 rounded-full bg-paper hover:bg-espresso hover:text-paper border border-espresso/20 text-inkDark font-display font-bold text-xs tracking-[0.1em] uppercase transition-colors">
+                            Bersihkan Piring
+                        </button>
+                    </div>
+                    <div class="bg-paper border border-espresso/10 rounded-2xl px-5 py-3.5 flex-1 w-full">
+                        <p id="dish-flavor-note" class="font-hand text-xl sm:text-2xl text-inkDark leading-snug"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Wave Divider to Reseller -->
+        <div class="absolute bottom-0 left-0 w-full leading-none pointer-events-none">
+            <svg viewBox="0 0 1440 90" preserveAspectRatio="none" class="w-full h-12 sm:h-20 block">
+                <path d="M0,46 C360,-8 720,98 1120,38 C1280,14 1370,30 1440,46 L1440,90 L0,90 Z" fill="#2B130B"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 7. SEKSI 6 — PELUANG RESELLER & KALKULATOR CUAN (1–30 PCS / HARI)     -->
+    <!-- ===================================================================== -->
+    <section id="reseller" class="bg-espresso text-paper pt-16 pb-20 sm:pt-24 sm:pb-24">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8">
+            <div class="rounded-[2.2rem] bg-espressoDeep border border-cream/10 p-7 sm:p-12 lg:p-14 reveal">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                    <div class="lg:col-span-6">
+                        <p class="font-display text-xs font-semibold tracking-[0.22em] uppercase text-goldenAbon mb-2">
+                            PELUANG USAHA RUMAHAN
+                        </p>
+                        <h2 class="font-syne font-extrabold text-3xl sm:text-5xl tracking-[-0.02em] uppercase text-paper mb-4">
+                            TERIMA RESELLER RIRA
+                        </h2>
+                        <p class="text-creamMuted/90 text-sm sm:text-base leading-relaxed mb-6">
+                            Harga modal reseller <strong>Rp 21.000/pcs</strong> (min. 10 pcs), harga jual pasar <strong>Rp 25.000/pcs</strong>. Keuntungan bersih <strong>Rp 4.000/pcs</strong> dari produk lauk sehat yang repeat order-nya tinggi!
+                        </p>
+                        <div class="flex flex-wrap gap-2.5 text-xs font-medium text-creamMuted mb-8">
+                            <span class="px-3.5 py-1.5 rounded-full bg-cream/10">✓ Modal Terjangkau</span>
+                            <span class="px-3.5 py-1.5 rounded-full bg-cream/10">✓ Produk Tahan Lama</span>
+                            <span class="px-3.5 py-1.5 rounded-full bg-cream/10">✓ Siap Jual ke Tetangga &amp; Online</span>
+                        </div>
+                        <a href="https://wa.me/6285871500258?text=Halo%20Admin%20Abon%20Ayam%20RIRA%2C%20saya%20ingin%20daftar%20menjadi%20Reseller.%20Boleh%20minta%20info%20lengkapnya%3F" target="_blank" class="group inline-flex items-center gap-3 px-7 py-4 rounded-full bg-riraBright hover:bg-cream hover:text-espresso text-paper font-display font-bold text-xs sm:text-sm tracking-[0.12em] uppercase transition-all shadow-lg">
+                            <span>DAFTAR RESELLER VIA WHATSAPP</span>
+                            <span class="inline-block transition-transform duration-300 group-hover:translate-x-1">→</span>
+                        </a>
+                    </div>
+
+                    <!-- Daily Profit Calculator (1 - 30 pcs / day) -->
+                    <div class="lg:col-span-6">
+                        <div class="rounded-3xl bg-espresso border border-cream/12 p-6 sm:p-8">
+                            <div class="flex items-center justify-between mb-6">
+                                <h3 class="font-display font-bold text-sm tracking-[0.1em] uppercase text-paper">
+                                    Kalkulator Cuan Reseller
+                                </h3>
+                                <span class="text-[11px] font-semibold text-goldenAbon bg-goldenAbon/15 px-3 py-1 rounded-full">
+                                    Laba Rp 4.000 / pcs
+                                </span>
+                            </div>
+
+                            <div class="mb-7">
+                                <div class="flex items-baseline justify-between mb-2.5">
+                                    <label for="reseller-slider" class="text-xs sm:text-sm text-creamMuted">Penjualan per hari:</label>
+                                    <span id="reseller-daily" class="font-display font-black text-2xl text-paper">5 pcs / hari</span>
+                                </div>
+                                <input id="reseller-slider" type="range" min="1" max="30" step="1" value="5" oninput="calcResellerProfit()" class="w-full rira-slider">
+                                <div class="flex justify-between text-[11px] text-creamMuted/60 mt-2">
+                                    <span>1 pcs/hari</span>
+                                    <span>15 pcs/hari</span>
+                                    <span>30 pcs/hari</span>
+                                </div>
+                            </div>
+
+                            <div class="pt-5 border-t border-cream/10 flex items-end justify-between">
+                                <div>
+                                    <p class="text-xs text-creamMuted mb-1">Estimasi Keuntungan per Bulan (30 Hari)</p>
+                                    <p id="reseller-monthly-profit" class="font-display font-black text-3xl sm:text-4xl text-goldenAbon">
+                                        Rp 600.000
+                                    </p>
+                                </div>
+                                <span class="font-hand text-xl text-creamMuted">/ bulan</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 8. FOOTER                                                             -->
+    <!-- ===================================================================== -->
+    <footer class="bg-espressoDeep border-t border-cream/10 py-12 text-paper">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+            <div>
+                <div class="flex items-baseline gap-2 mb-1.5">
+                    <span class="font-hand text-goldenAbon text-2xl">abon ayam</span>
+                    <span class="font-syne font-extrabold text-2xl tracking-tight text-paper">RIRA</span>
+                </div>
+                <p class="text-xs sm:text-sm text-creamMuted/85">Gurih, Halus, Enak, Sehat, Full Protein • Berat Bersih 100g • Rp 25.000</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 text-xs font-semibold">
+                <span class="px-3.5 py-1.5 rounded-full bg-cream/10">حلال 100% Halal</span>
+                <span class="px-3.5 py-1.5 rounded-full bg-cream/10">Terima Reseller</span>
+                <a href="https://wa.me/6285871500258" target="_blank" class="px-4 py-1.5 rounded-full bg-riraOrange text-paper hover:bg-cream hover:text-espresso transition-colors">
+                    WA: 0858-7150-0258 ↗
+                </a>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 mt-8 pt-6 border-t border-cream/10 flex flex-col sm:flex-row justify-between gap-2 text-[11px] text-creamMuted/60">
+            <span>&copy; 2026 Abon Ayam RIRA. Dapur Rumahan Indonesia.</span>
+            <span>100% Daging Ayam Asli • Tanpa Pengawet • Tanpa Penguat Rasa</span>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- 9. LIGHTBOX MODAL (GALERI FOTO)                                       -->
+    <!-- ===================================================================== -->
+    <div id="lightbox-modal" onclick="closeLightbox()" class="fixed inset-0 bg-espressoDeep/90 backdrop-blur-md z-[95] hidden items-center justify-center p-4">
+        <div onclick="event.stopPropagation()" class="relative max-w-2xl w-full bg-paper rounded-3xl p-4 shadow-2xl">
+            <button onclick="closeLightbox()" class="absolute -top-3 -right-3 w-10 h-10 rounded-full bg-espresso text-paper hover:bg-riraBright flex items-center justify-center shadow-lg">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <img id="lightbox-img" src="" alt="Preview" class="w-full max-h-[72vh] object-contain rounded-2xl bg-espresso/5">
+            <p id="lightbox-caption" class="font-display font-bold text-sm text-inkDark text-center mt-3"></p>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 10. SLIDE-OUT CART DRAWER & TOAST NOTIFICATION                        -->
+    <!-- ===================================================================== -->
+    <div id="cart-backdrop" onclick="closeCart()" class="fixed inset-0 bg-espressoDeep/70 backdrop-blur-sm z-[80] opacity-0 pointer-events-none transition-opacity duration-300"></div>
+    <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-paper text-inkDark z-[90] translate-x-full transition-transform duration-300 shadow-2xl flex flex-col">
+        <div class="p-6 border-b border-espresso/10 flex items-center justify-between">
+            <div>
+                <h3 class="font-syne font-extrabold text-xl text-inkDark">Keranjang Belanja</h3>
+                <p class="text-xs text-inkMuted">Abon Ayam RIRA • 100% Daging Ayam Asli</p>
+            </div>
+            <button onclick="closeCart()" class="w-9 h-9 rounded-full bg-cream hover:bg-espresso hover:text-paper text-inkDark flex items-center justify-center transition-colors" aria-label="Tutup Keranjang">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+        </div>
+
+        <div id="cart-items-list" class="flex-1 overflow-y-auto p-6 space-y-3">
+            <!-- Rendered by JS -->
+        </div>
+
+        <div class="p-6 border-t border-espresso/10 bg-cream/40 space-y-4">
+            <div class="space-y-2.5">
+                <input id="order-name" type="text" placeholder="Nama lengkap Anda" class="w-full px-4 py-2.5 rounded-xl bg-paper border border-espresso/15 text-xs sm:text-sm text-inkDark focus:outline-none focus:border-riraOrange">
+                <input id="order-address" type="text" placeholder="Alamat pengiriman singkat" class="w-full px-4 py-2.5 rounded-xl bg-paper border border-espresso/15 text-xs sm:text-sm text-inkDark focus:outline-none focus:border-riraOrange">
+            </div>
+
+            <div class="flex items-center justify-between pt-2">
+                <span class="text-xs font-display font-semibold uppercase tracking-wider text-inkMuted">Subtotal</span>
+                <span id="cart-subtotal" class="font-display font-black text-xl text-inkDark">Rp 0</span>
+            </div>
+
+            <button onclick="checkoutWA()" class="w-full py-3.5 rounded-full bg-riraOrange hover:bg-riraBright text-paper font-display font-bold text-xs tracking-[0.12em] uppercase transition-colors shadow-lg">
+                Pesan via WhatsApp →
+            </button>
+        </div>
+    </aside>
+
+    <!-- Toast Container -->
+    <div id="toast-box" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[100] flex flex-col items-center gap-2 pointer-events-none"></div>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT: CONFIG PNG, CAROUSEL, CANVAS SIMULATOR, RESELLER, CART    -->
+    <!-- ===================================================================== -->
+    <script>
+        lucide.createIcons();
+
+        // =====================================================================
+        // KONFIGURASI PATH FOTO LOKAL (SESUAI FOLDER VS CODE ANDA)
+        // =====================================================================
+        const PHOTO_PATHS = {
+            pouch:  'abon3.png',   // Foto Standing Pouch 100g (PNG)
+            poster: 'abon1.jpeg',  // Foto Poster Promo / Owner RIRA
+            box:    'abon2.jpeg',  // Foto Kemasan Box Thinwall 100g
+            sajian: 'abon2.jpeg'   // Foto Tekstur & Sajian Abon Ayam RIRA
+        };
+
+        // ---------------------------------------------------------------------
+        // 1. NAVBAR, SCROLL PROGRESS, REVEAL & PARALLAX
+        // ---------------------------------------------------------------------
+        const topNav = document.getElementById('top-nav');
+        const desktopNavLinks = document.getElementById('desktop-nav-links');
+        const scrollProgress = document.getElementById('scroll-progress');
+
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            if (docHeight > 0) {
+                scrollProgress.style.width = `${(scrollTop / docHeight) * 100}%`;
+            }
+
+            if (scrollTop > 40) {
+                topNav.classList.add('bg-espressoDeep/95', 'backdrop-blur-md', 'shadow-lg');
+                desktopNavLinks.classList.remove('text-inkDark');
+                desktopNavLinks.classList.add('text-paper');
+            } else {
+                topNav.classList.remove('bg-espressoDeep/95', 'backdrop-blur-md', 'shadow-lg');
+                desktopNavLinks.classList.remove('text-paper');
+                desktopNavLinks.classList.add('text-inkDark');
+            }
+        }, { passive: true });
+
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        const heroPouch = document.getElementById('hero-pouch-parallax');
+        window.addEventListener('mousemove', (e) => {
+            if (window.innerWidth < 1024) return;
+            const x = (e.clientX / window.innerWidth - 0.5) * 14;
+            const y = (e.clientY / window.innerHeight - 0.5) * 14;
+            heroPouch.style.transform = `translate3d(${x}px, ${y}px, 0) rotate(5deg)`;
+        });
+
+        // ---------------------------------------------------------------------
+        // 2. LIGHTBOX GALERI FOTO
+        // ---------------------------------------------------------------------
+        function openLightbox(slot, caption) {
+            document.getElementById('lightbox-img').src = PHOTO_PATHS[slot];
+            document.getElementById('lightbox-caption').textContent = caption;
+            const modal = document.getElementById('lightbox-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+        function closeLightbox() {
+            const modal = document.getElementById('lightbox-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // ---------------------------------------------------------------------
+        // 3. SEKSI 3 — VARIAN & PAKET CAROUSEL
+        // ---------------------------------------------------------------------
+        const VARIANTS = [
+            {
+                id: 'pouch',
+                slot: 'pouch',
+                short: 'Pouch 100g',
+                title: 'Standing Pouch 100g',
+                price: 25000,
+                priceText: 'Rp 25.000',
+                stickerTop: 'GURIH • HALUS • ENAK • SEHAT',
+                desc: 'Kemasan ziplock kedap udara yang praktis dibawa bepergian, bekal sekolah, atau stok anak kos.'
+            },
+            {
+                id: 'box',
+                slot: 'box',
+                short: 'Box 100g',
+                title: 'Box Thinwall 100g',
+                price: 25000,
+                priceText: 'Rp 25.000',
+                stickerTop: 'RAPI DI MEJA • MICROWAVE SAFE',
+                desc: 'Wadah thinwall bening kokoh yang rapi ditaruh di meja makan keluarga, mudah disendok & dapat dipakai ulang.'
+            },
+            {
+                id: 'hemat3',
+                slot: 'pouch',
+                short: 'Hemat 3 Pcs',
+                title: 'Paket Hemat 3 Pcs',
+                price: 72000,
+                priceText: 'Rp 72.000',
+                stickerTop: 'HEMAT RP 3.000 • BEBAS CAMPUR',
+                desc: 'Paket stok keluarga 3 x 100g. Bebas pilih campur kemasan Standing Pouch atau Box Thinwall sesuai selera.'
+            },
+            {
+                id: 'reseller10',
+                slot: 'poster',
+                short: 'Reseller 10',
+                title: 'Paket Reseller 10 Pcs',
+                price: 210000,
+                priceText: 'Rp 210.000',
+                stickerTop: 'MODAL RP 21.000 / PCS • CUAN',
+                desc: 'Paket usaha 10 x 100g khusus reseller. Potensi keuntungan Rp 40.000 per paket dengan harga jual Rp 25.000!'
+            }
+        ];
+
+        let activeVarIdx = 0;
+
+        function renderVariantThumbs() {
+            const wrap = document.getElementById('variant-thumbs');
+            wrap.innerHTML = VARIANTS.map((v, i) => `
+                <button onclick="selectVariant(${i})" class="variant-thumb ${i === activeVarIdx ? 'active' : ''} rounded-2xl bg-espresso border border-cream/15 p-2 flex flex-col items-center justify-between text-center hover:border-cream/40">
+                    <div class="w-full h-12 rounded-lg overflow-hidden bg-espressoDeep/60 flex items-center justify-center mb-1 p-1">
+                        <img src="${PHOTO_PATHS[v.slot]}" alt="${v.short}" class="block w-full h-full object-contain" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='flex';">
+                        <span style="display:none" class="items-center justify-center text-goldenAbon font-syne font-extrabold text-xs">${v.short.split(' ')[0]}</span>
+                    </div>
+                    <span class="font-display font-bold text-[9px] sm:text-[10px] text-paper leading-tight">${v.short}</span>
+                </button>
+            `).join('');
+        }
+
+        function renderActiveVariantStage() {
+            const v = VARIANTS[activeVarIdx];
+            const box = document.getElementById('var-stage-box');
+            const isFrameless = v.slot === 'pouch';
+
+            box.innerHTML = isFrameless
+                ? `<div class="relative flex items-center justify-center animate-float-slow">
+                       <img src="${PHOTO_PATHS[v.slot]}" alt="${v.title}" class="block w-full h-[320px] sm:h-[360px] object-contain png-drop-shadow" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='flex';">
+                       <div style="display:none" class="rounded-3xl bg-espresso border border-cream/15 p-8 text-center shadow-2xl h-[300px] w-full flex-col items-center justify-center">
+                           <span class="font-hand text-2xl text-goldenAbon">abon ayam</span>
+                           <h4 class="font-syne font-extrabold text-4xl text-paper mb-2">RIRA</h4>
+                           <p class="text-xs font-display font-bold uppercase tracking-wider text-creamMuted mb-2">${v.title}</p>
+                           <span class="text-[11px] font-semibold text-goldenAbon">${v.priceText}</span>
+                       </div>
+                   </div>`
+                : `<div class="relative rounded-3xl overflow-hidden bg-paper p-2.5 shadow-2xl border border-cream/20">
+                       <img src="${PHOTO_PATHS[v.slot]}" alt="${v.title}" class="block w-full h-[310px] sm:h-[340px] object-cover rounded-2xl" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='flex';">
+                       <div style="display:none" class="rounded-2xl bg-espresso border border-cream/15 p-8 text-center h-[310px] w-full flex-col items-center justify-center">
+                           <span class="font-hand text-2xl text-goldenAbon">abon ayam</span>
+                           <h4 class="font-syne font-extrabold text-4xl text-paper mb-2">RIRA</h4>
+                           <p class="text-xs font-display font-bold uppercase tracking-wider text-creamMuted mb-2">${v.title}</p>
+                           <span class="text-[11px] font-semibold text-goldenAbon">${v.priceText}</span>
+                       </div>
+                   </div>`;
+        }
+
+        function selectVariant(idx) {
+            activeVarIdx = idx;
+            const v = VARIANTS[idx];
+            document.getElementById('var-title').textContent = v.title;
+            document.getElementById('var-price').textContent = v.priceText;
+            document.getElementById('var-desc').textContent = v.desc;
+            document.getElementById('var-sticker-top').textContent = v.stickerTop;
+            document.getElementById('var-sticker-price').textContent = v.priceText;
+            renderActiveVariantStage();
+            renderVariantThumbs();
+        }
+
+        function prevVariant() { selectVariant((activeVarIdx - 1 + VARIANTS.length) % VARIANTS.length); }
+        function nextVariant() { selectVariant((activeVarIdx + 1) % VARIANTS.length); }
+
+        function addActiveVariantToCart(btn) {
+            const v = VARIANTS[activeVarIdx];
+            addToCart(v.id, v.title, v.price);
+            const orig = btn.innerHTML;
+            btn.innerHTML = '<span>✓ DITAMBAHKAN</span>';
+            setTimeout(() => { btn.innerHTML = orig; }, 900);
+        }
+
+        // ---------------------------------------------------------------------
+        // 4. SEKSI 5 — INTERACTIVE TABUR ABON SIMULATOR (HTML5 CANVAS)
+        // ---------------------------------------------------------------------
+        const DISHES = {
+            nasi: {
+                hot: true,
+                note: '"Nasi putih mengepul + Abon RIRA = definisi nikmat sederhana yang bikin nambah!"',
+                svg: `<svg viewBox="0 0 280 230" class="w-full h-full"><ellipse cx="140" cy="170" rx="118" ry="42" fill="#EDE2D2" stroke="#D1C2AD" stroke-width="2"/><ellipse cx="140" cy="166" rx="92" ry="30" fill="#FAF6EE" stroke="#E2D5C2" stroke-width="1.5"/><path d="M72 158 C74 106 102 82 140 82 C178 82 206 106 208 158 C208 176 178 184 140 184 C102 184 72 176 72 158 Z" fill="#FFFFFF" stroke="#ECE4D8" stroke-width="1.5"/></svg>`
+            },
+            bubur: {
+                hot: true,
+                note: '"Bubur ayam hangat pagi hari jadi makin gurih & penuh protein tanpa repot menyuwir ayam."',
+                svg: `<svg viewBox="0 0 280 230" class="w-full h-full"><path d="M56 116 C56 182 92 202 140 202 C188 202 224 182 224 116 Z" fill="#EDE2D2" stroke="#D1C2AD" stroke-width="2"/><ellipse cx="140" cy="116" rx="84" ry="26" fill="#FAF4E8" stroke="#D1C2AD" stroke-width="1.5"/><ellipse cx="140" cy="118" rx="74" ry="20" fill="#F6EBCE"/></svg>`
+            },
+            mie: {
+                hot: true,
+                note: '"Mie goreng rumahan ditaburi Abon Ayam RIRA — perpaduan gurih manis favorit anak kos!"',
+                svg: `<svg viewBox="0 0 280 230" class="w-full h-full"><ellipse cx="140" cy="170" rx="118" ry="42" fill="#EDE2D2" stroke="#D1C2AD" stroke-width="2"/><ellipse cx="140" cy="166" rx="92" ry="30" fill="#FAF6EE"/><path d="M74 156 C76 116 102 98 140 98 C178 98 204 116 206 156 C206 174 176 182 140 182 C104 182 74 174 74 156 Z" fill="#D49A4A"/><ellipse cx="170" cy="134" rx="28" ry="17" fill="#FFFFFF"/><circle cx="172" cy="133" r="9.5" fill="#E86A17"/></svg>`
+            },
+            roti: {
+                hot: false,
+                note: '"Oles tipis mentega atau keju di roti bakar, tabur Abon RIRA — sarapan cepat yang disukai semua!"',
+                svg: `<svg viewBox="0 0 280 230" class="w-full h-full"><rect x="46" y="88" width="188" height="108" rx="16" fill="#E6D5BE" stroke="#C8B498" stroke-width="2"/><rect x="78" y="96" width="124" height="88" rx="14" fill="#FFF9EE" stroke="#C68642" stroke-width="4.5"/><rect x="108" y="122" width="64" height="36" rx="8" fill="#F5D78E" opacity="0.8"/></svg>`
+            },
+            onigiri: {
+                hot: false,
+                note: '"Bekal sekolah anak jadi makin lahap! Serat halusnya lembut, tanpa pengawet & non-MSG."',
+                svg: `<svg viewBox="0 0 280 230" class="w-full h-full"><rect x="44" y="102" width="192" height="96" rx="22" fill="#EDE2D2" stroke="#D1C2AD" stroke-width="2"/><path d="M140 76 L192 164 C196 172 190 180 180 180 L100 180 C90 180 84 172 88 164 Z" fill="#FFFFFF" stroke="#E2D6C3" stroke-width="2"/><rect x="116" y="146" width="48" height="34" rx="4" fill="#2B3A29"/></svg>`
+            }
+        };
+
+        const plateStage = document.getElementById('plate-stage');
+        const abonCanvas = document.getElementById('abon-canvas');
+        const ctx = abonCanvas.getContext('2d');
+        let strands = [];
+        let settledTotal = 0;
+        let isPouring = false;
+        let pointerPos = { x: 0, y: 0 };
+        let soundEnabled = false;
+        let audioCtx = null;
+
+        function resizeAbonCanvas() {
+            const r = plateStage.getBoundingClientRect();
+            abonCanvas.width = r.width;
+            abonCanvas.height = r.height;
+        }
+        window.addEventListener('resize', resizeAbonCanvas);
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            document.getElementById('sound-icon').setAttribute('data-lucide', soundEnabled ? 'volume-2' : 'volume-x');
+            document.getElementById('sound-label').textContent = soundEnabled ? 'Suara: Nyala' : 'Suara: Mati';
+            lucide.createIcons();
+            if (soundEnabled && !audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+
+        function playSoftCrisp() {
+            if (!soundEnabled || !audioCtx) return;
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            const bufferSize = audioCtx.sampleRate * 0.04;
+            const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+            const data = buffer.getChannelData(0);
+            for (let i = 0; i < bufferSize; i++) data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.35)) * 0.12;
+            const noise = audioCtx.createBufferSource();
+            noise.buffer = buffer;
+            const filter = audioCtx.createBiquadFilter();
+            filter.type = 'bandpass';
+            filter.frequency.value = 3200;
+            noise.connect(filter);
+            filter.connect(audioCtx.destination);
+            noise.start();
+        }
+
+        class AbonFiber {
+            constructor(spawnX, spawnY) {
+                const palette = ['#C84B00', '#B35912', '#D9822B', '#8E380B', '#E0923E'];
+                const cx = abonCanvas.width * 0.5;
+                this.x = (spawnX ?? cx) + (Math.random() - 0.5) * 34;
+                this.y = (spawnY ?? 45) + (Math.random() - 0.5) * 16;
+                this.vx = (Math.random() - 0.5) * 1.4;
+                this.vy = 1.2 + Math.random() * 1.5;
+                this.gravity = 0.17;
+                this.len = 5 + Math.random() * 6;
+                this.thick = 1.6 + Math.random() * 1.3;
+                this.angle = Math.random() * Math.PI * 2;
+                this.vAngle = (Math.random() - 0.5) * 0.14;
+                this.color = palette[Math.floor(Math.random() * palette.length)];
+                this.settled = false;
+
+                const plateY = abonCanvas.height * 0.62;
+                const rx = Math.min(abonCanvas.width * 0.24, 92);
+                const clampedDx = Math.max(-rx, Math.min(rx, this.x - cx));
+                const norm = clampedDx / rx;
+                const dome = Math.sqrt(Math.max(0, 1 - norm * norm)) * 30;
+                this.targetY = plateY + (Math.random() - 0.5) * dome * 1.35 - Math.min(settledTotal * 0.045, 18);
+            }
+            update() {
+                if (this.settled) return;
+                this.vy += this.gravity;
+                this.x += this.vx;
+                this.y += this.vy;
+                this.angle += this.vAngle;
+                if (this.y >= this.targetY) {
+                    this.y = this.targetY;
+                    this.settled = true;
+                    settledTotal++;
+                    updateSprinkleStatus();
+                }
+            }
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.angle);
+                ctx.strokeStyle = this.color;
+                ctx.lineWidth = this.thick;
+                ctx.lineCap = 'round';
+                ctx.beginPath();
+                ctx.moveTo(-this.len / 2, 0);
+                ctx.quadraticCurveTo(0, -this.thick, this.len / 2, 0);
+                ctx.stroke();
+                ctx.restore();
+            }
+        }
+
+        function spawnBurst(x, y, count = 6) {
+            if (strands.length > 420) strands.splice(0, count);
+            for (let i = 0; i < count; i++) strands.push(new AbonFiber(x, y));
+            if (Math.random() < 0.35) playSoftCrisp();
+        }
+
+        function updateSprinkleStatus() {
+            const el = document.getElementById('sprinkle-status');
+            if (settledTotal === 0) el.textContent = 'Siap ditabur';
+            else if (settledTotal < 55) el.textContent = 'Pas & Gurih';
+            else if (settledTotal < 130) el.textContent = 'Mantap!';
+            else el.textContent = 'Melimpah Nikmat!';
+        }
+
+        function autoSprinkle() {
+            const cx = abonCanvas.width * 0.5;
+            for (let i = 0; i < 12; i++) setTimeout(() => spawnBurst(cx + (Math.random() - 0.5) * 70, 50, 4), i * 55);
+        }
+
+        function clearAbonPlate() {
+            strands = [];
+            settledTotal = 0;
+            updateSprinkleStatus();
+        }
+
+        function selectDish(key) {
+            document.querySelectorAll('#dish-pills .dish-pill').forEach(btn => btn.classList.toggle('active', btn.dataset.dish === key));
+            const d = DISHES[key];
+            document.getElementById('dish-artwork').innerHTML = d.svg;
+            document.getElementById('dish-flavor-note').textContent = d.note;
+            document.getElementById('plate-steam').style.opacity = d.hot ? '1' : '0';
+            clearAbonPlate();
+            setTimeout(() => autoSprinkle(), 180);
+        }
+
+        function updatePointer(e) {
+            const rect = plateStage.getBoundingClientRect();
+            const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+            const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+            pointerPos.x = clientX - rect.left;
+            pointerPos.y = Math.min(clientY - rect.top, rect.height * 0.45);
+        }
+
+        plateStage.addEventListener('pointerdown', (e) => {
+            if (e.target.closest('button')) return;
+            isPouring = true;
+            updatePointer(e);
+            spawnBurst(pointerPos.x, pointerPos.y, 8);
+        });
+        window.addEventListener('pointermove', (e) => { if (isPouring) updatePointer(e); });
+        window.addEventListener('pointerup', () => { isPouring = false; });
+
+        function animateAbonCanvas() {
+            ctx.clearRect(0, 0, abonCanvas.width, abonCanvas.height);
+            if (isPouring) spawnBurst(pointerPos.x, pointerPos.y, 3);
+            for (let i = 0; i < strands.length; i++) {
+                strands[i].update();
+                strands[i].draw();
+            }
+            requestAnimationFrame(animateAbonCanvas);
+        }
+
+        // ---------------------------------------------------------------------
+        // 5. RESELLER DAILY PROFIT CALCULATOR (1–30 PCS / HARI)
+        // ---------------------------------------------------------------------
+        function calcResellerProfit() {
+            const daily = parseInt(document.getElementById('reseller-slider').value, 10);
+            const monthlyProfit = daily * 30 * 4000;
+            document.getElementById('reseller-daily').textContent = `${daily} pcs / hari`;
+            document.getElementById('reseller-monthly-profit').textContent = `Rp ${monthlyProfit.toLocaleString('id-ID')}`;
+        }
+
+        // ---------------------------------------------------------------------
+        // 6. SHOPPING CART & WHATSAPP CHECKOUT
+        // ---------------------------------------------------------------------
+        let cart = [];
+
+        function addToCart(id, name, price) {
+            const existing = cart.find(item => item.id === id);
+            if (existing) existing.qty++;
+            else cart.push({ id, name, price, qty: 1 });
+            renderCart();
+            showToast(`${name} masuk keranjang`);
+        }
+
+        function updateQty(id, delta) {
+            const idx = cart.findIndex(item => item.id === id);
+            if (idx === -1) return;
+            cart[idx].qty += delta;
+            if (cart[idx].qty <= 0) cart.splice(idx, 1);
+            renderCart();
+        }
+
+        function renderCart() {
+            const totalQty = cart.reduce((s, i) => s + i.qty, 0);
+            const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+            document.getElementById('nav-cart-badge').textContent = totalQty;
+            document.getElementById('cart-subtotal').textContent = `Rp ${subtotal.toLocaleString('id-ID')}`;
+
+            const list = document.getElementById('cart-items-list');
+            if (cart.length === 0) {
+                list.innerHTML = `<div class="text-center py-16"><p class="font-display font-bold text-base text-inkDark mb-1">Keranjang masih kosong</p><p class="text-xs text-inkMuted">Pilih varian Abon Ayam RIRA terlebih dahulu ya.</p></div>`;
+                return;
+            }
+            list.innerHTML = cart.map(item => `
+                <div class="p-4 rounded-2xl bg-cream/65 border border-espresso/10 flex items-center justify-between gap-3">
+                    <div>
+                        <h4 class="font-display font-bold text-sm text-inkDark">${item.name}</h4>
+                        <p class="text-xs font-semibold text-riraOrange mt-0.5">Rp ${item.price.toLocaleString('id-ID')}</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="updateQty('${item.id}', -1)" class="w-7 h-7 rounded-full bg-paper border border-espresso/15 text-inkDark font-bold text-sm hover:bg-espresso hover:text-paper">-</button>
+                        <span class="w-5 text-center text-sm font-bold text-inkDark">${item.qty}</span>
+                        <button onclick="updateQty('${item.id}', 1)" class="w-7 h-7 rounded-full bg-paper border border-espresso/15 text-inkDark font-bold text-sm hover:bg-espresso hover:text-paper">+</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function openCart() {
+            document.getElementById('cart-backdrop').classList.remove('opacity-0', 'pointer-events-none');
+            document.getElementById('cart-drawer').classList.remove('translate-x-full');
+        }
+        function closeCart() {
+            document.getElementById('cart-backdrop').classList.add('opacity-0', 'pointer-events-none');
+            document.getElementById('cart-drawer').classList.add('translate-x-full');
+        }
+
+        function checkoutWA() {
+            if (cart.length === 0) {
+                showToast('Tambahkan produk ke keranjang dulu ya');
+                return;
+            }
+            const name = document.getElementById('order-name').value.trim() || '-';
+            const address = document.getElementById('order-address').value.trim() || '-';
+            const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+
+            const lines = ['Halo Admin Abon Ayam RIRA,', 'Saya ingin memesan:', ''];
+            cart.forEach(i => lines.push(`- ${i.name} (${i.qty} pcs) : Rp ${(i.price * i.qty).toLocaleString('id-ID')}`));
+            lines.push('', `Subtotal: Rp ${subtotal.toLocaleString('id-ID')}`, `Nama: ${name}`, `Alamat: ${address}`);
+
+            window.open(`https://wa.me/6285871500258?text=${encodeURIComponent(lines.join('\n'))}`, '_blank');
+        }
+
+        function showToast(msg) {
+            const el = document.createElement('div');
+            el.className = 'px-5 py-2.5 rounded-full bg-espressoDeep text-paper border border-cream/20 text-xs font-display font-semibold tracking-wide shadow-xl transition-all duration-300';
+            el.textContent = msg;
+            document.getElementById('toast-box').appendChild(el);
+            setTimeout(() => { el.style.opacity = '0'; el.style.transform = 'translateY(-8px)'; }, 1800);
+            setTimeout(() => el.remove(), 2150);
+        }
+
+        // Init
+        window.addEventListener('load', () => {
+            selectVariant(0);
+            resizeAbonCanvas();
+            selectDish('nasi');
+            animateAbonCanvas();
+            calcResellerProfit();
+            renderCart();
+        });
+    </script>
+</body>
+</html>
